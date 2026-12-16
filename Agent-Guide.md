@@ -12,6 +12,7 @@ Agents can install, refresh, and query NDU tools noninteractively using explicit
 - **`--force`:** Reinstall the current release.
 - **`--rollback`:** Restore the previous installed suite files.
 - **`-rm` / `--uninstall`:** Always prompts for confirmation before removing the suite (even with `--quiet`).
+- **`--install-skills` / `--update-skills` / `--remove-skills` / `--list-skills`:** Manage the seven NDU skills on `main` (`866b595`). Add `--skill-harness <NAME>` (`agents`, `codex`, `claude`, `opencode`, `agy`). See [Agent Skills](Agent-Skills).
 
 > [!NOTE]
 > Never pipe tokens into `curl` or store GitHub tokens in repository files.

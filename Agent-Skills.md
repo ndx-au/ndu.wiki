@@ -1,11 +1,31 @@
 <!-- ndx-ste-mode: description -->
-# NDU agent skills
+# Agent Skills
 
-Use `$ndu` for a fleet health report, targeted diagnosis or timed monitoring. The skill summarizes fresh readings, identifies hosts that need attention, and gives the commands needed to check its observations. Use a specialist for a task that concerns one tool.
+NDU includes seven agent skills on `main` (`866b595`).
+Use `$ndu` for a fleet health report, targeted diagnosis, or timed monitoring.
+Use a specialist skill for a task that concerns one tool.
 
-## Discover and manage the skills
+> [!NOTE]
+> These skills live in the `ndx-au/ndu` repository checkout at `main` (`866b595`).
+> The skill manager flags and `ops-mon --sample-all` need a build from `main`.
+> No new release has been published since `v0.1.0-alpha.4`.
+> Live macOS, WSL, and constrained-network qualification remain open under `#138`.
 
-In the NDU checkout, the same seven skills are available through `.agents/skills` and `.claude/skills`. Outside the checkout, a suite build with skill management can install them for a supported harness. Check the installed help first. Earlier alpha binaries can lack these options.
+## Seven NDU Skills
+
+- **`$ndu`:** Fleet-wide health report, comparisons, time-bounded monitoring, contextual commands, and prioritized recommendations.
+- **`$ndu-rcop`:** Resource Cop pressure snapshots, service counters, incident history, and guarded builds.
+- **`$ndu-sleepi`:** Sleepi service activity, configuration testing, and resource conservation steps.
+- **`$ndu-ops-man`:** Local and configured remote operational diagnostics and provider observations.
+- **`$ndu-ops-mon`:** Host profiles, JSON telemetry samples, and terminal dashboard views.
+- **`$ndu-build`:** Remote build suitability and Rust work on approved `ndu-build-ssh` workers.
+- **`$ndu-install`:** Installation, repair, rollback, updates, and skill ownership management.
+
+## Discover and Manage Skills
+
+In an `ndx-au/ndu` checkout, all seven skills are available through `.agents/skills` and `.claude/skills`.
+Outside the checkout, a suite build with skill management installs them into supported agent harnesses.
+Inspect `ndx-dev-utils --help` first because earlier alpha binaries lack these flags.
 
 ```sh
 ndx-dev-utils --help
@@ -15,31 +35,60 @@ ndx-dev-utils --update-skills
 ndx-dev-utils --remove-skills
 ```
 
-The installation is opt-in. With no harness selector it considers existing supported configuration directories. Choose a specific harness with `--skill-harness codex`, or repeat `--skill-harness` for the intended targets. The skill manager preserves unowned files and locally modified copies. A standalone Resource Cop installation can still use `rcop skill install` for `ndu-rcop`.
+### Installer Skill Flags
 
-| Skill | When to use it |
-| --- | --- |
-| `ndu` | Fleet status, comparisons, time-bounded monitoring and diagnosis |
-| `ndu-rcop` | Resource Cop snapshots, service counters, incidents and requested guarded builds |
-| `ndu-sleepi` | Sleepi status, config validation and requested lifecycle steps |
-| `ndu-ops-man` | Local or configured remote service and provider observations |
-| `ndu-ops-mon` | Host profiles, JSON samples and terminal dashboard |
-| `ndu-build` | Rust work on an approved remote build worker |
-| `ndu-install` | Installer access, updates, rollback and skill ownership |
+- **`--install-skills`:** Install the seven skills and opt in to suite skill refresh.
+- **`--list-skills`:** Show available skills and their ownership state.
+- **`--update-skills`:** Refresh managed skills on opted-in harnesses.
+- **`--remove-skills`:** Remove unmodified managed skills and opt out.
+- **`--skill-harness <NAME>`:** Select a target harness (`agents`, `codex`, `claude`, `opencode`, or `agy`). Repeat this flag for multiple targets.
 
-## Observe the local host and configured fleet
+Installation is opt-in.
+With no `--skill-harness` flag, `ndx-dev-utils` inspects existing harness directories (`~/.agents/skills`, `~/.codex/skills`, `~/.claude/skills`, `~/.config/opencode/skills`, and `~/.gemini/antigravity-cli/skills`).
+The skill manager tracks ownership with SHA-256 digests in `manifest.json`.
+It preserves unowned files and locally modified skill directories.
+A standalone Resource Cop installation can still install `ndu-rcop` with `rcop skill install`.
+
+## Observe the Local Host and Configured Fleet
 
 ```text
 $ndu Report fleet health, then show useful details for the hosts that need attention.
 $ndu Compare the local machine and my named lab profile.
 $ndu Monitor the configured hosts for two minutes and flag persistent I/O pressure.
-$ndu Check this machine only and explain why its fans spin up during builds.
+$ndu Inspect this machine only and explain why its fans spin up during builds.
 ```
 
-With a supporting Ops Mon version, `ops-mon --sample-all` includes the local machine and configured SSH aliases. The default v1 profile file is `${XDG_CONFIG_HOME:-$HOME/.config}/ndu/hosts.json`. With no default file there is one local result. Keep named profile files under the operator's profiles directory or another chosen location. Validate a file with `ops-mon --check --config FILE` and select it with `ops-mon --sample-all --config FILE`. Local JSON sampling is `ops-mon --sample` where supported. These samples use configured SSH connections. Mesh is a separate opt-in.
+`ops-mon --sample-all` reads the local machine and configured remote SSH hosts in one JSON snapshot.
+The default v1 profile path is `${XDG_CONFIG_HOME:-$HOME/.config}/ndu/hosts.json`.
+With no default file, `ops-mon --sample-all` returns one local reading.
+Test a profile file with `ops-mon --check --config <FILE>`, and select it with `ops-mon --sample-all --config <FILE>`.
+Use `ops-mon --sample` for a local-only JSON reading.
+These commands use configured OpenSSH connections, while `meshd` stays a separate opt-in.
 
-For configured remote provider details, use `ops-man status --host ALIAS --json` when the remote tool is installed. Provider capabilities vary by release. `ops-man doctor --json` can expose offline Resource Cop history even while the installed `rcop` lacks `snapshot`. Use supported passive reads and state the coverage gap. A missing Sleepi configuration provides no live service evidence. Keep measured zeroes, and report stale, missing or unsupported readings separately.
+For remote provider details, run `ops-man status --host <ALIAS> --json` when `ops-man` is installed on the host.
+Provider support varies by installed release.
+`ops-man doctor --json` can read offline Resource Cop history even when an older `rcop` lacks `snapshot`.
+A missing Sleepi configuration gives no live service evidence.
+Keep measured zeroes as zeroes, and report stale, missing, or unsupported readings separately.
 
-The read-only workflow can detect a repeat pattern and suggest next steps. Network rates are measured traffic, not a bandwidth benchmark. Host metrics alone cannot identify fan speed or temperature. Installing tools, changing config or services, submitting builds and enabling mesh require the operator's intended scope.
+Passive diagnosis never starts `meshd`, changes configuration, restarts services, or submits builds.
+Network rates measure live traffic, not link bandwidth.
+Host telemetry alone cannot measure fan speed or hardware temperature.
 
-[Back to NDU Home](Home) · [Installation](Installation) · [Remote builds](Remote-Builds) · [Troubleshooting](Troubleshooting)
+## Verification Status
+
+On `main` (`866b595`), all nine GitHub CI workflows passed.
+
+- **Ops Mon suite:** `67` Ops Mon tests passed.
+- **Installer suite:** `29` installer tests passed.
+- **Skill checks:** All seven skills passed structure and evaluation tests.
+- **Ownership safety:** Independent agent evaluation and ownership preservation tests passed.
+- **Open gate (`#138`):** Live macOS, WSL, and constrained-network qualification remain open.
+
+## Related Pages
+
+- **[Home](Home):** NDU suite overview and configuration paths.
+- **[Installation](Installation):** Native Rust installer, `--rollback`, and `-rm`.
+- **[Ops Mon](Ops-Mon):** CLI flags, `--sample-all`, and TUI controls.
+- **[Agent Guide](Agent-Guide):** Noninteractive installer flags and JSON contracts.
+- **[Remote Builds](Remote-Builds):** `ndu build` client and `ndu-build-ssh` workers.

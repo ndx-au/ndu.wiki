@@ -11,6 +11,7 @@ It keeps readings in memory and needs no daemon, database, or remote agent.
 - **`ops-mon --config <FILE>`:** Load one UTF-8 JSON profile (`1`–`64` hosts).
 - **`ops-mon --check [--config <FILE>]`:** Test the profile offline without polling hosts (`exit 0` valid, `exit 2` invalid).
 - **`ops-mon --sample [--config <FILE>]`:** Emit one versioned JSON local reading to `stdout` and exit.
+- **`ops-mon --sample-all [--config <FILE>]`:** Emit one versioned JSON snapshot of local and configured SSH hosts (`main` `866b595`). Uses `${XDG_CONFIG_HOME:-$HOME/.config}/ndu/hosts.json` by default. See [Agent Skills](Agent-Skills).
 - **`ops-mon --mesh [--config <FILE>]`:** Subscribe to a running user-scoped `meshd`.
 - **`ops-mon --help` / `--version`:** Print usage help or version (`ops-mon 0.1.0`) and exit `0`.
 

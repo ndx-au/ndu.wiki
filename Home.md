@@ -42,6 +42,6 @@ Workspace `main` (`39a9678`) consolidates all four products into one Cargo works
 - **[Installation](Installation):** Native Rust installer (`v0.1.0-alpha.4`), `--rollback`, `--no-services`, `-rm`, and workspace build.
 - **[Quick Start](Quick-Start):** First commands across `ndx-dev-utils`, `meshd`, `rcop`, `sleepi`, `ops-man`, and `ops-mon`.
 - **[Troubleshooting](Troubleshooting):** Auth, checksums, `--rollback`, `-rm`, service errors, and open `ndx-au/ndu` issues.
-- **[Agent skills](Agent-Skills):** Fleet observation, specialist workflows and installer management.
+- **[Agent Skills](Agent-Skills):** Fleet observation, specialist workflows, and installer skill management.
 - **[Agent Guide](Agent-Guide):** Noninteractive flags (`--replace`, `--quiet`, `--plain`, `--no-services`) and JSON contracts.
 - **[Roadmap and Proposals](Roadmap-and-Proposals):** Workspace `main` (`39a9678`) compared with `v0.1.0-alpha.4`, beta gates, and `map:<product>`.
