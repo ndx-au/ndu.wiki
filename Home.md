@@ -32,7 +32,7 @@ Workspace `main` (`39a9678`) consolidates all four products into one Cargo works
 
 - **Resource Cop:** TOML at `$XDG_CONFIG_HOME/resource-cop/config.toml` and `/etc/resource-cop/policy.toml`, plus `--config`. See [Resource Cop Configuration](Resource-Cop-Configuration).
 - **Sleepi:** JSON at `~/.sleepi/config.json` and `/etc/sleepi/config.json`, plus `--config`. See [Sleepi Configuration](Sleepi-Configuration).
-- **Ops Mon:** JSON profile passed with `--config <FILE>` (no auto-loaded file on disk). See [Ops Mon Configuration](Ops-Mon-Configuration).
+- **Ops Mon:** JSON profile passed with `--config <FILE>`. Fleet-capable `--sample-all` uses `${XDG_CONFIG_HOME:-$HOME/.config}/ndu/hosts.json` by default. See [Ops Mon Configuration](Ops-Mon-Configuration).
 - **Ops Man:** No configuration file of its own. Configured via environment variables, `~/.ssh/config`, and CLI flags. See [Ops Man](Ops-Man).
 - **Mesh Daemon (`meshd`):** No configuration file of its own. Configured via CLI flags, `XDG_RUNTIME_DIR`, and systemd unit flags. See [Mesh Daemon](Mesh-Daemon).
 - **NDU Installer (`ndx-dev-utils`):** No configuration file of its own. Configured via CLI flags and environment variables. See [Installation](Installation).
@@ -42,5 +42,6 @@ Workspace `main` (`39a9678`) consolidates all four products into one Cargo works
 - **[Installation](Installation):** Native Rust installer (`v0.1.0-alpha.4`), `--rollback`, `--no-services`, `-rm`, and workspace build.
 - **[Quick Start](Quick-Start):** First commands across `ndx-dev-utils`, `meshd`, `rcop`, `sleepi`, `ops-man`, and `ops-mon`.
 - **[Troubleshooting](Troubleshooting):** Auth, checksums, `--rollback`, `-rm`, service errors, and open `ndx-au/ndu` issues.
+- **[Agent skills](Agent-Skills):** Fleet observation, specialist workflows and installer management.
 - **[Agent Guide](Agent-Guide):** Noninteractive flags (`--replace`, `--quiet`, `--plain`, `--no-services`) and JSON contracts.
 - **[Roadmap and Proposals](Roadmap-and-Proposals):** Workspace `main` (`39a9678`) compared with `v0.1.0-alpha.4`, beta gates, and `map:<product>`.

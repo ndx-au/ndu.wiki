@@ -41,4 +41,5 @@
 
 - [Troubleshooting](Troubleshooting).
 - [Agent Guide](Agent-Guide).
+- [Agent skills](Agent-Skills).
 - [Roadmap and Proposals](Roadmap-and-Proposals).
