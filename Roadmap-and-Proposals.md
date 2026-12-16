@@ -2,29 +2,25 @@
 # Roadmap and Proposals
 
 > [!IMPORTANT]
-> Every feature on this page is **proposed or in development**.
-> None of these features exist in the `v0.1.0-alpha.3` release.
+> Workspace `main` (`39a9678`) consolidates all four product crates (`sleepi/`, `resource-cop/`, `ops-man/`, `ops-mon/`).
+> Open qualification gates remain before public beta sign-off.
 
-## Planned Suite Increments (`ndx-au/ndu` M0)
+## Consolidated Workspace (`39a9678`) compared with `v0.1.0-alpha.4`
 
-| Phase | Proposed Scope |
-| --- | --- |
-| **P00–P01** | Separate installer and tool manifests, Rust updater for Linux/macOS/WSL 2, and signed manifests. |
-| **P02** | `mesh v1` JSON Schemas, golden vectors, and read-only provider adapters. |
-| **P03–P04** | Rust `meshd` daemon with opt-in LAN mDNS and tailnet peer discovery (`--mesh` flag). |
-| **P05** | Shared branding assets (`24`, `48`, and `80` cell marks) and wiki navigation. |
-| **P06** | Public beta readiness: anonymous public installs without `gh auth login`, license audit, and redaction review. |
+- **`v0.1.0-alpha.4`:** Published prerelease with native Rust `ndx-dev-utils`, `meshd`, `ndu build`, and native Rust `sleepi`.
+- **Workspace `main` (`39a9678`):** Adds signed workspace consolidation (`P12`) uniting 13 first-party MIT crates and 11 binary targets on Rust `1.97.1`.
+- **Next consolidated release:** Remains separate from `P12` candidate verification until release approval.
 
-## Draft `mesh v1` Exposure and Disablement Rules
+## Open Qualification Gates
 
-From `protocol/README.md` (draft only, not in `v0.1.0-alpha.3`).
+| Phase | Open Issues | Gate |
+| --- | --- | --- |
+| **P04** | `#50`–`#52` | Approved native LAN/tailnet fleet sessions, headless persistence, and data-preserving uninstall. |
+| **P06** | `#60`–`#63` | Public-source clean-account install, provenance, visibility decisions, and coordinated public beta. |
+| **P08** | `#67`–`#69` | Matched Linux and macOS LAN, SSH, and tailnet comparison evidence. |
 
-- **Off by default:** Running a plain command or installer never starts `meshd` or opens network listeners.
-- **Opt-in only:** Explicit `--mesh` starts ephemeral sharing that stops when the last subscriber exits.
-- **Persistent disablement:** `meshd enable` and `meshd disable` will control headless persistence, and `meshd stop` will stop sharing.
-- **Privacy boundary:** Draft payloads omit hostnames, IP addresses, process names, `argv`, paths, journals, and raw logs.
+## Contributor Product Maps
 
-## Proposed `init` and Public Beta
-
-- **`init`:** Proposed unified initialization ergonomics remain unimplemented in `v0.1.0-alpha.3`.
-- **Public availability:** `ndu`, `ops-man`, and `ops-mon` remain private repositories until P06 beta sign-off.
+Contributors select product roadmaps in `ndx-au/ndu` with `map:sleepi`, `map:resource-cop`, `map:ops-man`, or `map:ops-mon`.
+Historical issue numbers belong to their original repositories (`docs/native-workspace-import.md`).
+`ndu` remains private until P06 public beta sign-off (`#60`–`#63`).

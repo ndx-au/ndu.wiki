@@ -1,37 +1,41 @@
 <!-- ndx-ste-mode: description -->
 # NDX Developer Utilities (NDU)
 
-**NDX Developer Utilities (NDU)** coordinates installation and interoperability for four independent developer tools.
-Each tool runs alone without NDU or a suite daemon.
+**NDX Developer Utilities (NDU)** is the unified Rust workspace for NDX developer and operations tools.
+Resource Cop, Sleepi, Ops Man, Ops Mon, `ndx-dev-utils`, and `meshd` now live in `ndx-au/ndu`.
+Each tool still runs alone without NDU or `meshd`.
 
 ## Suite Components
 
-| Component | Role | Wiki |
+| Component | Role | Manual |
 | --- | --- | --- |
-| **Resource Cop** | Workstation memory watchdog, build admission, and incident journal. | [Resource Cop Wiki](https://github.com/ndx-au/resource-cop/wiki) |
-| **Sleepi** | Idle HTTP sleep relay and lifecycle manager. | [Sleepi Wiki](https://github.com/ndx-au/sleepi/wiki) |
-| **Ops Man** | Read-only operations console and incident replay CLI. | [Ops Man Wiki](https://github.com/ndx-au/ops-man/wiki) |
-| **Ops Mon** | Read-only terminal telemetry dashboard for local and SSH hosts. | [Ops Mon Wiki](https://github.com/ndx-au/ops-mon/wiki) |
+| **Resource Cop** | Workstation memory watchdog, build admission, and incident journal. | [Resource Cop](Resource-Cop) |
+| **Sleepi** | Native Rust HTTP sleep relay and lifecycle manager. | [Sleepi](Sleepi) |
+| **Ops Man** | Read-only operations console and incident replay CLI. | [Ops Man](Ops-Man) |
+| **Ops Mon** | Read-only terminal telemetry dashboard for local and SSH hosts. | [Ops Mon](Ops-Mon) |
+| **Mesh Daemon** | Opt-in `meshd` v1 summary publisher and LAN/tailnet listener. | [Mesh Daemon](Mesh-Daemon) |
+| **Remote Builds** | `ndu build` client for pinned `ndu-build-ssh` workers. | [Remote Builds](Remote-Builds) |
 
 ## Released Version and Tested Platforms
 
-The coordinated prerelease is **`v0.1.0-alpha.3`** (published `2026-12-15`).
+The latest published prerelease is **`v0.1.0-alpha.4`** (published `2026-12-16`).
+Workspace `main` (`39a9678`) consolidates all four products into one Cargo workspace.
 
 | Target | Build Architecture | Status | Notes |
 | --- | --- | --- | --- |
-| **Linux (glibc)** | `x86_64`, `aarch64` | Alpha prerelease | Tested on Debian and Ubuntu. Desktop tools need a GUI session. |
-| **WSL 2 (Linux)** | `x86_64`, `aarch64` | Alpha prerelease | User systemd units work. Live qualification stays open. |
-| **macOS 15** | `x86_64`, `aarch64` (`darwin`) | Alpha prerelease | Unnotarized. LaunchAgents work. Live service trials stay open. |
+| **Linux (glibc)** | `x86_64`, `aarch64` | Alpha prerelease | Native Rust installer, native Sleepi, and `meshd` run here. |
+| **WSL 2 (Linux)** | `x86_64`, `aarch64` | Alpha prerelease | Uses Linux binaries and user systemd units. Qualification open. |
+| **macOS 15** | `x86_64`, `aarch64` (`darwin`) | Alpha prerelease | Unnotarized. LaunchAgents work. Live fleet trials remain open. |
 
 > [!NOTE]
-> `init`, `mesh` (`meshd`), the Rust updater, and public beta availability are proposed roadmap items.
-> They are not part of `v0.1.0-alpha.3`.
+> `v0.1.0-alpha.4` ships the native Rust installer, native Rust Sleepi, `ndu build`, and opt-in `meshd`.
+> Live fleet trials (`#50`–`#52`, `#67`–`#69`) and public beta (`#60`–`#63`) remain open.
 > See [Roadmap and Proposals](Roadmap-and-Proposals) for details.
 
 ## Manual Contents
 
-- [Installation](Installation): Reviewed `ndx.au` release compared with GitHub development channel, service setup, `--no-services`, and `-rm`.
-- [Quick Start](Quick-Start): First commands across all four tools with expected output.
-- [Troubleshooting](Troubleshooting): Login errors, checksum failures, conflicting files, and rollback.
-- [Agent Guide](Agent-Guide): Noninteractive flags (`--replace`, `--quiet`, `--no-services`) and exit codes.
-- [Roadmap and Proposals](Roadmap-and-Proposals): Proposed `init`, `mesh v1`, Rust installer, and beta gates.
+- [Installation](Installation): Native Rust installer (`v0.1.0-alpha.4`), `--rollback`, `--no-services`, `-rm`, and workspace build.
+- [Quick Start](Quick-Start): First commands across `ndx-dev-utils`, `rcop`, `sleepi`, `ops-man`, `ops-mon`, and `meshd`.
+- [Troubleshooting](Troubleshooting): Auth, checksums, `--rollback`, `-rm`, service errors, and open `ndx-au/ndu` issues.
+- [Agent Guide](Agent-Guide): Noninteractive flags (`--replace`, `--quiet`, `--plain`, `--no-services`) and JSON contracts.
+- [Roadmap and Proposals](Roadmap-and-Proposals): Workspace `main` (`39a9678`) compared with `v0.1.0-alpha.4`, beta gates, and `map:<product>`.

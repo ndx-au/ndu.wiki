@@ -1,42 +1,38 @@
 <!-- ndx-ste-mode: description -->
 # Troubleshooting
 
-## Authentication and Membership Errors
+## Authentication and Installer Errors
 
 - **`Sign in with gh auth login`:** Run `gh auth login --hostname github.com`.
 - **`Cannot verify ndx-au membership`:** Run `gh auth refresh -h github.com -s read:org`.
-- **`Read access required for ndx-au/<repo>`:** Make sure your GitHub account can read all four component repositories.
-
-## Installer and Checksum Errors
-
-- **`Installer checksum mismatch`:** Stop and do not run the downloaded script. Download again from `https://ndx.au/ndx-dev-utils` or `ndx-au/sleepi` `v0.1.0-alpha.3`.
+- **Checksum mismatch:** Stop and do not run the binary. Download again from `ndx-au/ndu` release `v0.1.0-alpha.4`.
 - **Conflicting files in `~/.local/bin`:** Pass `--replace` to back up unmanaged files into a hidden directory under `~/.local/bin`.
-- **Missing Python 3.11+:** Install Python 3.11 or newer with `venv` and `pip`, or install `uv`.
 
-## Service Setup Errors
+## Service and Mesh Errors
 
-- **Sleepi skipped during install:** Create `~/.sleepi/config.json` first, then rerun `ndx-dev-utils`.
+- **Sleepi skipped during install:** Create `~/.sleepi/config.json` (or run `sleepi init`), then rerun `ndx-dev-utils`.
 - **No user systemd or LaunchAgent session:** Start `resource-copd --disable-governor` and `sleepi` manually in a terminal.
-- **Service failure during install:** Installed binaries remain usable. Fix the reported unit error and rerun `ndx-dev-utils`.
+- **`meshd` interface failure:** Make sure `--listen IFACE=IP:PORT` matches an active interface (never use wildcards).
+- **Remote build `exit 75` or `exit 124`:** Exit `75` means the worker slot is busy (retry later). Exit `124` means timeout.
 
 <!-- ndx-ste-mode: procedure -->
-## Safe Recovery and Removal
+## Rollback and Offline Removal
 
-1. To remove the suite offline while keeping configuration and history, run `-rm`.
+1. To revert to the previous installed suite version while keeping configuration and state, run `--rollback`.
+
+```sh
+~/.local/bin/ndx-dev-utils --rollback
+```
+
+2. To remove the suite offline while keeping configuration and history, run `-rm`.
 
 ```sh
 ~/.local/bin/ndx-dev-utils -rm
 ```
 
-2. Answer `y` at the confirmation prompt.
-3. Inspect `~/.local/bin` to make sure backed-up commands were restored.
-
 <!-- ndx-ste-mode: description -->
-## Upstream Issue Trackers
+## Open `ndx-au/ndu` Qualification Issues
 
-Report suite bugs in `ndx-au/ndu`, or use each component tracker.
-
-- [Resource Cop open issues](https://github.com/ndx-au/resource-cop/issues) (`#64`, `#65`, `#69`, `#70`).
-- [Sleepi open issues](https://github.com/ndx-au/sleepi/issues) (`#22`–`#26`, `#46`–`#49`, `#59`, `#60`, `#66`).
-- [Ops Man open issues](https://github.com/ndx-au/ops-man/issues) (`#14`, `#16`, `#23`, `#24`, `#29`, `#30`, `#39`, `#41`, `#47`).
-- [Ops Mon open issues](https://github.com/ndx-au/ops-mon/issues) (`#19`, `#20`, `#21`).
+- [`#50`–`#52`](https://github.com/ndx-au/ndu/issues/50): Approved native LAN/tailnet fleet sessions, headless persistence, and uninstall gates.
+- [`#60`–`#63`](https://github.com/ndx-au/ndu/issues/60): Provenance, public-account clean installs, release decisions, and public beta readiness.
+- [`#67`–`#69`](https://github.com/ndx-au/ndu/issues/67): Approved Linux and macOS LAN/SSH/tailnet comparison evidence.

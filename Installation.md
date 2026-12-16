@@ -1,20 +1,22 @@
 <!-- ndx-ste-mode: description -->
 # Installation
 
-`ndx-dev-utils` installs matching `v0.1.0-alpha.3` releases for Resource Cop, Sleepi, Ops Man, and Ops Mon.
+`ndx-dev-utils` installs matching NDU executables for Linux, WSL 2, and macOS.
+In `v0.1.0-alpha.4`, both `ndx-dev-utils` and `sleepi` are native Rust executables.
+No Sleepi Python wheel, virtual environment, or `pip` dependency is needed.
 
 ## Prerequisites
 
 - An ordinary user account (no `root` needed).
 - GitHub CLI (`gh`) signed in with active `ndx-au` membership (`read:org`).
-- Python 3.11+ with `venv` and `pip`, or `uv`.
+- Linux (`x86_64` or `aarch64`), WSL 2, or macOS 15 (`x86_64` or `aarch64`).
 
 > [!WARNING]
 > Review `~/.sleepi/config.json` before you run the installer without `--no-services`.
 > Starting Sleepi applies boot policies and can start or stop configured services.
 
 <!-- ndx-ste-mode: procedure -->
-## Reviewed `ndx.au` Release compared with GitHub Development
+## Install `v0.1.0-alpha.4` from GitHub
 
 1. Sign in to GitHub CLI and make sure `read:org` scope is active.
 
@@ -23,52 +25,55 @@ gh auth login --hostname github.com
 gh auth refresh -h github.com -s read:org
 ```
 
-2. Run the reviewed `ndx.au` release installer (or add `--no-services` for binaries only).
-
-```sh
-curl -fsSL https://ndx.au/ndx-dev-utils | sh
-curl -fsSL https://ndx.au/ndx-dev-utils | sh -s -- --no-services
-```
-
-3. If `ndx.au` is unavailable, run the identical `v0.1.0-alpha.3` release script from `sleepi`.
-
-```sh
-curl -fsSL https://github.com/ndx-au/sleepi/releases/download/v0.1.0-alpha.3/ndx-dev-utils.sh | sh
-```
-
-4. For the unreviewed development installer on `ndx-au/ndu` `main`, run `gh api`.
+2. Run `install.sh` from `ndx-au/ndu` (`--no-services` skips user units).
 
 ```sh
 gh api --hostname github.com -H 'Accept: application/vnd.github.raw+json' \
-  'repos/ndx-au/ndu/contents/scripts/ndx-dev-utils?ref=main' | python3 -I -
+  'repos/ndx-au/ndu/contents/install.sh?ref=main' | sh
 ```
 
-## Installed Paths and Backups
-
-The installer downloads assets into a private temporary directory and tests each SHA-256 digest.
-It activates binaries under `~/.local/share/ndx-dev-utils/current` and links commands into `~/.local/bin`:
-
-`rcop`, `resource-cop`, `resource-copd`, `resource-cop-tray`, `resource-cop-ui`, `sleepi`, `ops-man`, `ops-mon`, `ndx-dev-utils`.
-
-- **Existing unmanaged files:** Answer `y` to back up and replace them, or pass `--replace` noninteractively.
-- **Add to `PATH`:** Add `export PATH="$HOME/.local/bin:$PATH"` to your shell profile.
-
-## Service Setup and Deferred Sleepi
-
-Without `--no-services`, the installer enables user units on Linux/WSL 2 (`ndx-resource-copd.service`, `ndx-sleepi.service`).
-On macOS GUI logins, it loads `au.ndx.dev-utils.resource-copd` and `au.ndx.dev-utils.sleepi`.
-Resource Cop starts with `--disable-governor` (observation only).
-If `~/.sleepi/config.json` is absent, Sleepi setup is deferred until you create it and rerun `ndx-dev-utils`.
-
-## Quiet Refresh, Reinstall, and Removal
+3. For binaries only without service setup, pass `--no-services`.
 
 ```sh
-ndx-dev-utils --quiet    # Silent on success; errors on stderr
-ndx-dev-utils --force    # Reinstall current build and dependencies
-ndx-dev-utils -rm        # Prompt to confirm, then remove offline
+gh api --hostname github.com -H 'Accept: application/vnd.github.raw+json' \
+  'repos/ndx-au/ndu/contents/install.sh?ref=main' | sh -s -- --no-services
 ```
 
-> [!NOTE]
-> `ndx-dev-utils` has no automatic background updater.
-> Avoid refreshing during active observation trials because `--force` or version updates restart managed daemons.
-> Removal (`-rm`) works offline, stops managed services, restores backed-up commands, and retains your configuration and history.
+<!-- ndx-ste-mode: description -->
+The optional Python fallback (`NDU_INSTALLER_MODE=python`) needs Python 3.11+ and installs the same Rust Sleepi executable.
+Historical `v0.1.0-alpha.3` remains available at `https://ndx.au/ndx-dev-utils`.
+
+## Installed Paths, Backups, and Services
+
+The installer tests each SHA-256 digest and activates binaries under `~/.local/share/ndx-dev-utils/current`.
+It links commands into `~/.local/bin` (`export PATH="$HOME/.local/bin:$PATH"`).
+For unmanaged files in `~/.local/bin`, answer `y` to back them up, or pass `--replace` noninteractively.
+
+Without `--no-services`, the installer enables `ndx-resource-copd.service` (`--disable-governor`) and `ndx-sleepi.service` on Linux/WSL 2.
+On macOS GUI logins, it loads `au.ndx.dev-utils.resource-copd` and `au.ndx.dev-utils.sleepi`.
+If `~/.sleepi/config.json` is absent, Sleepi setup is deferred until you create it and rerun `ndx-dev-utils`.
+
+<!-- ndx-ste-mode: procedure -->
+## Refresh, Rollback, and Removal
+
+```sh
+ndx-dev-utils --quiet     # Silent on success; errors on stderr
+ndx-dev-utils --force     # Reinstall current build
+ndx-dev-utils --rollback  # Restore previous installed suite files
+ndx-dev-utils -rm         # Prompt to confirm, then remove offline
+```
+
+<!-- ndx-ste-mode: description -->
+`--rollback` restores the previous binary hashes and links while keeping Sleepi configuration and state.
+Removal (`-rm`) works offline, stops managed services, restores backed-up commands, and retains your configuration and history.
+
+<!-- ndx-ste-mode: procedure -->
+## Build the Workspace from Source
+
+1. Install the Rust toolchain pinned in `rust-toolchain.toml` (`1.97.1`).
+2. Run the full locked workspace test suite or test one crate.
+
+```sh
+cargo test --workspace --locked
+cargo test --locked -p ops-mon
+```

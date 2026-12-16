@@ -1,16 +1,24 @@
 <!-- ndx-ste-mode: description -->
-### NDU Suite Manual
+### NDU Suite
 
 - [Home](Home).
 - [Installation](Installation).
 - [Quick Start](Quick-Start).
+
+### Products
+
+- [Resource Cop](Resource-Cop).
+- [Sleepi](Sleepi).
+- [Ops Man](Ops-Man).
+- [Ops Mon](Ops-Mon).
+
+### Mesh and Remote Builds
+
+- [Mesh Daemon](Mesh-Daemon).
+- [Remote Builds](Remote-Builds).
+
+### Operations
+
 - [Troubleshooting](Troubleshooting).
 - [Agent Guide](Agent-Guide).
 - [Roadmap and Proposals](Roadmap-and-Proposals).
-
-### Component Wikis
-
-- [Resource Cop](https://github.com/ndx-au/resource-cop/wiki).
-- [Sleepi](https://github.com/ndx-au/sleepi/wiki).
-- [Ops Man](https://github.com/ndx-au/ops-man/wiki).
-- [Ops Mon](https://github.com/ndx-au/ops-mon/wiki).
