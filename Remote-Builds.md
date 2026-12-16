@@ -25,7 +25,7 @@ chmod 755 "$HOME/.local/bin/ndu-build-ssh"
 
 ## Run Remote Builds
 
-Run from a Git checkout against an approved non-interactive SSH worker alias (`--worker` or `NDU_BUILD_WORKER`).
+Run from a Git checkout against an approved non-interactive SSH worker alias.
 
 ```sh
 ndu build --help
@@ -36,7 +36,16 @@ ndu build release --worker "$APPROVED_BUILD_WORKER" \
 ```
 
 <!-- ndx-ste-mode: description -->
-## Exit Codes and Safety
+## Configuration, Precedence, and Exit Codes
+
+`ndu build` has no configuration file of its own.
+Worker selection follows this precedence (highest to lowest):
+
+1. **`--worker <SSH_ALIAS>`** CLI flag.
+2. **`NDU_BUILD_WORKER`** environment variable.
+3. Missing both exits with an error prompting you to set an approved SSH alias.
+
+Exit codes and safety rules:
 
 - **Exit `75`:** Worker slot is occupied. Wait for the active job and retry.
 - **Exit `124`:** Worker timed out the job. Inspect `stderr` diagnostics before retrying.

@@ -25,7 +25,7 @@ gh auth login --hostname github.com
 gh auth refresh -h github.com -s read:org
 ```
 
-2. Run `install.sh` from `ndx-au/ndu` (`--no-services` skips user units).
+2. Run `install.sh` from `ndx-au/ndu`.
 
 ```sh
 gh api --hostname github.com -H 'Accept: application/vnd.github.raw+json' \
@@ -52,6 +52,18 @@ For unmanaged files in `~/.local/bin`, answer `y` to back them up, or pass `--re
 Without `--no-services`, the installer enables `ndx-resource-copd.service` (`--disable-governor`) and `ndx-sleepi.service` on Linux/WSL 2.
 On macOS GUI logins, it loads `au.ndx.dev-utils.resource-copd` and `au.ndx.dev-utils.sleepi`.
 If `~/.sleepi/config.json` is absent, Sleepi setup is deferred until you create it and rerun `ndx-dev-utils`.
+
+## Environment Variables and Precedence
+
+`ndx-dev-utils` has no configuration file of its own.
+Precedence order from highest to lowest is: CLI flags, environment variables, built-in defaults.
+
+- **`NDU_CHANNEL`** (default `dev`): Release channel (`dev` or `release`). Overridden by `--channel`.
+- **`NDU_REPO_VISIBILITY`** (default `private`): Repository access mode (`private` or `public`). Overridden by `--visibility`.
+- **`NDU_RELEASE_TAG`** (default latest matching): Pin a specific release tag.
+- **`NDU_INSTALLER_MODE`** (default Rust binary): Set to `python` in `install.sh` for Python fallback.
+- **`NDU_INSTALLER_SHA256`** (optional): Trusted lowercase SHA-256 digest for pinned Rust bootstrap.
+- **`NO_COLOR`** (optional): Selects ASCII artwork (`--plain` omits artwork).
 
 <!-- ndx-ste-mode: procedure -->
 ## Refresh, Rollback, and Removal

@@ -1,7 +1,5 @@
 <!-- ndx-ste-mode: description -->
-# Docker Compose Services
-
-> **Historical manual snapshot.** This page describes the earlier standalone Sleepi. Use the [current Sleepi guide](Sleepi) for workspace guidance. See the [historical manual index](Historical-Product-Manuals) for all chapters.
+# Sleepi Docker Compose Services
 
 Sleepi can manage a single Docker Compose service or an owned group of Compose services.
 It leaves shared infrastructure (such as a shared database or peer service) running.
@@ -56,15 +54,13 @@ This script wraps `group.json`.
 exec "/opt/sleepi/bin/python" -m sleepi.compose /etc/sleepi/svc/docs/group.json "$1"
 ```
 
-Map `group.sh` arguments into `config.json`.
+Map `group.sh` arguments into `config.json`:
 
-| `config.json` Field | `group.sh` Argument |
-| --- | --- |
-| `start.argv` | `["/etc/sleepi/svc/docs/group.sh", "start"]`. |
-| `stop.argv` | `["/etc/sleepi/svc/docs/group.sh", "stop"]`. |
-| `idle.probe` | `{"type": "command", "argv": ["/etc/sleepi/svc/docs/group.sh", "idle"]}`. |
-| `ready.probe` | `{"type": "command", "argv": ["/etc/sleepi/svc/docs/group.sh", "ready"]}`. |
-| `ready.absent_probe` | `{"type": "command", "argv": ["/etc/sleepi/svc/docs/group.sh", "absent"]}`. |
+- **`start.argv`:** `["/etc/sleepi/svc/docs/group.sh", "start"]`.
+- **`stop.argv`:** `["/etc/sleepi/svc/docs/group.sh", "stop"]`.
+- **`idle.probe`:** `{"type": "command", "argv": ["/etc/sleepi/svc/docs/group.sh", "idle"]}`.
+- **`ready.probe`:** `{"type": "command", "argv": ["/etc/sleepi/svc/docs/group.sh", "ready"]}`.
+- **`ready.absent_probe`:** `{"type": "command", "argv": ["/etc/sleepi/svc/docs/group.sh", "absent"]}`.
 
 Your `activity.sh` command must print a fresh JSON snapshot.
 

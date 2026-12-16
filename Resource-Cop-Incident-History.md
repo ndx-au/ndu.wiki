@@ -1,7 +1,5 @@
 <!-- ndx-ste-mode: description -->
-# Incident History and Recovery
-
-> **Historical manual snapshot.** This page describes the earlier standalone Resource Cop. Use the [current Resource Cop guide](Resource-Cop) for workspace guidance. See the [historical manual index](Historical-Product-Manuals) for all chapters.
+# Resource Cop Incident History
 
 Volatile ring buffers disappear when a workstation freezes or resets.
 `resource-copd` writes a bounded, checksummed Linux journal so you can inspect activity after a reboot.
@@ -9,14 +7,14 @@ Volatile ring buffers disappear when a workstation freezes or resets.
 <!-- ndx-ste-mode: procedure -->
 ## Observation-Only Mode
 
-Run `resource-copd` with `--disable-governor` to record telemetry without automatic throttling, freezing, or kills:
+Run `resource-copd` with `--disable-governor` to record telemetry without throttling, freezing, or kills.
 
 ```sh
 resource-copd --disable-governor --incidents-dir "$HOME/.local/state/resource-cop/incidents"
 ```
 
 <!-- ndx-ste-mode: description -->
-Default `--incidents-dir` order:
+Default `--incidents-dir` resolution order:
 
 1. `$XDG_STATE_HOME/resource-cop/incidents`.
 2. `$HOME/.local/state/resource-cop/incidents`.
@@ -25,20 +23,25 @@ Default `--incidents-dir` order:
 <!-- ndx-ste-mode: procedure -->
 ## Query History After a Reset
 
-Run `rcop incidents` as the daemon owner (no running daemon is needed):
+Run `rcop incidents` as the daemon owner (no running daemon is needed).
 
-1. Read the latest 10 observation or action records:
-   ```sh
-   rcop incidents --history --last 10
-   ```
-2. Read records from the most recent prior boot ID:
-   ```sh
-   rcop incidents --previous-boot --last 20 --json
-   ```
-3. Inspect live daemon counters (`evidence.samples`, `saved`, and `dropped`):
-   ```sh
-   rcop status --json
-   ```
+1. Read the latest 10 observation or action records.
+
+```sh
+rcop incidents --history --last 10
+```
+
+2. Read records from the most recent prior boot ID.
+
+```sh
+rcop incidents --previous-boot --last 20 --json
+```
+
+3. Inspect live daemon counters (`evidence.samples`, `saved`, and `dropped`).
+
+```sh
+rcop status --json
+```
 
 > [!NOTE]
 > Plain `rcop incidents` (without `--history` or `--previous-boot`) reads legacy containment snapshots.

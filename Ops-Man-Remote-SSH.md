@@ -1,7 +1,5 @@
 <!-- ndx-ste-mode: description -->
-# Remote SSH Targets
-
-> **Historical manual snapshot.** This page describes the earlier standalone Ops Man. Use the [current Ops Man guide](Ops-Man) for workspace guidance. See the [historical manual index](Historical-Product-Manuals) for all chapters.
+# Ops Man Remote SSH Targets
 
 Ops Man can query other Linux hosts over SSH in read-only mode.
 Each remote host needs `ops-man` (v1) on its non-interactive `PATH`.

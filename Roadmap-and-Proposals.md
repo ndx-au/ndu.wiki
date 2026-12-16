@@ -13,11 +13,9 @@
 
 ## Open Qualification Gates
 
-| Phase | Open Issues | Gate |
-| --- | --- | --- |
-| **P04** | `#50`–`#52` | Approved native LAN/tailnet fleet sessions, headless persistence, and data-preserving uninstall. |
-| **P06** | `#60`–`#63` | Public-source clean-account install, provenance, visibility decisions, and coordinated public beta. |
-| **P08** | `#67`–`#69` | Matched Linux and macOS LAN, SSH, and tailnet comparison evidence. |
+- **P04 (`#50`–`#52`):** Approved native LAN and tailnet fleet sessions, headless persistence, and data-preserving uninstall.
+- **P06 (`#60`–`#63`):** Public-source clean-account install, provenance, visibility decisions, and coordinated public beta.
+- **P08 (`#67`–`#69`):** Matched Linux and macOS LAN, SSH, and tailnet comparison evidence.
 
 ## Contributor Product Maps
 

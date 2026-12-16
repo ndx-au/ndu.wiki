@@ -1,7 +1,5 @@
 <!-- ndx-ste-mode: description -->
-# Safe Shutdown and Idle Probes
-
-> **Historical manual snapshot.** This page describes the earlier standalone Sleepi. Use the [current Sleepi guide](Sleepi) for workspace guidance. See the [historical manual index](Historical-Product-Manuals) for all chapters.
+# Sleepi Safe Shutdown and Probes
 
 An HTTP relay alone cannot detect background work after a browser disconnects.
 Sleepi is fail-safe: if any signal is missing, stale, or failed, the service stays awake.
@@ -49,7 +47,7 @@ Expired, future, missing, or malformed files fail the probe and keep the service
 
 ## Two-Stage Confirmation and Request Veto
 
-Sleepi never stops a service on one idle reading:
+Sleepi never stops a service on one idle reading.
 
 1. **Candidate poll:** An idle poll meets `idle.after_seconds` and `wake.min_awake_seconds` has elapsed.
 2. **Fresh re-poll:** Sleepi runs a second probe right before stopping.

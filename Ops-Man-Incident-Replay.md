@@ -1,7 +1,5 @@
 <!-- ndx-ste-mode: description -->
-# Incident Review and Replay
-
-> **Historical manual snapshot.** This page describes the earlier standalone Ops Man. Use the [current Ops Man guide](Ops-Man) for workspace guidance. See the [historical manual index](Historical-Product-Manuals) for all chapters.
+# Ops Man Incident Replay
 
 Ops Man combines local session events with Resource Cop offline history.
 It can save redacted event captures (`--export`) and replay them offline (`--replay`).
