@@ -11,6 +11,7 @@
 - [Sleepi](Sleepi).
 - [Ops Man](Ops-Man).
 - [Ops Mon](Ops-Mon).
+- [Historical product manuals](Historical-Product-Manuals).
 
 ### Mesh and Remote Builds
 

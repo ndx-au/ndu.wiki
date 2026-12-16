@@ -39,3 +39,7 @@ Workspace `main` (`39a9678`) consolidates all four products into one Cargo works
 - [Troubleshooting](Troubleshooting): Auth, checksums, `--rollback`, `-rm`, service errors, and open `ndx-au/ndu` issues.
 - [Agent Guide](Agent-Guide): Noninteractive flags (`--replace`, `--quiet`, `--plain`, `--no-services`) and JSON contracts.
 - [Roadmap and Proposals](Roadmap-and-Proposals): Workspace `main` (`39a9678`) compared with `v0.1.0-alpha.4`, beta gates, and `map:<product>`.
+
+## Historical product manuals
+
+The [historical product manuals](Historical-Product-Manuals) preserve the standalone Sleepi, Resource Cop, Ops Man and Ops Mon manuals while the beta documentation is refreshed.
