@@ -42,3 +42,13 @@ These `ndx-au/ndu` issues track open gates.
 - **[`#50`–`#52`](https://github.com/ndx-au/ndu/issues/50):** Native LAN and tailnet fleet sessions, persistence, and uninstall gates.
 - **[`#60`–`#63`](https://github.com/ndx-au/ndu/issues/60):** Provenance, public-account clean installs, release decisions, and public beta readiness.
 - **[`#67`–`#69`](https://github.com/ndx-au/ndu/issues/67):** Approved Linux and macOS LAN, SSH, and tailnet comparison evidence.
+
+## A peer appears but has no readings
+
+Discovery and telemetry use separate network paths. On an approved LAN, mDNS uses UDP 5353 and telemetry uses TCP 43111. Check that the publisher has local readings and that both hosts are on the intended network. Test each direction separately. A listening socket alone cannot establish that a viewer received data.
+
+- Linux users should check inbound policy for the selected interface and trusted peers.
+- On macOS, review any pending application firewall decision for the installed meshd executable. A missing gateway or interface identity is a separate issue.
+- Under WSL 2, check `wslinfo --networking-mode`. NAT can give the guest a different network identity from Windows. Guest-local monitoring can work even when physical LAN discovery cannot.
+
+Keep the firewall enabled. NDU does not add firewall exceptions. Restrict sharing to trusted networks. See [Mesh Daemon](Mesh-Daemon) for the available broker commands.
