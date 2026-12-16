@@ -2,14 +2,14 @@
 # Roadmap and Proposals
 
 > [!IMPORTANT]
-> Workspace `main` (`39a9678`) consolidates all four product crates (`sleepi/`, `resource-cop/`, `ops-man/`, `ops-mon/`).
+> Workspace `main` consolidates all four product crates (`sleepi/`, `resource-cop/`, `ops-man/`, `ops-mon/`).
 > Open qualification gates remain before public beta sign-off.
 
-## Consolidated Workspace (`39a9678`) compared with `v0.1.0-alpha.4`
+## Consolidated Workspace compared with `v0.1.0-alpha.4`
 
 - **`v0.1.0-alpha.4`:** Published prerelease with native Rust `ndx-dev-utils`, `meshd`, `ndu build`, and native Rust `sleepi`.
-- **Workspace `main` (`39a9678`):** Adds signed workspace consolidation (`P12`) uniting 13 first-party MIT crates and 11 binary targets on Rust `1.97.1`.
-- **Next consolidated release:** Remains separate from `P12` candidate verification until release approval.
+- **Workspace `main`:** Adds signed workspace consolidation (`P12`) uniting 13 first-party MIT crates and 11 binary targets on Rust `1.97.1`.
+- **Public alpha.5** ships anonymous installation, skills and one-shot fleet sampling.
 
 ## Open Qualification Gates
 

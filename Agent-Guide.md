@@ -5,14 +5,14 @@ Agents can install, refresh, and query NDU tools noninteractively using explicit
 
 ## Noninteractive Installer Flags
 
-- **`--no-services`:** Install binaries only. Skip systemd and LaunchAgent setup.
+- **`--no-services`:** Skip systemd and LaunchAgent setup. Use `--binaries-only` to skip both services and skill refresh.
 - **`--replace`:** Back up and replace unmanaged files in `~/.local/bin` without prompting.
 - **`--quiet` / `-q`:** Suppress normal stdout. Write errors to `stderr`.
 - **`--plain`:** Omit terminal artwork (`NO_COLOR` selects the ASCII mark).
 - **`--force`:** Reinstall the current release.
 - **`--rollback`:** Restore the previous installed suite files.
 - **`-rm` / `--uninstall`:** Always prompts for confirmation before removing the suite (even with `--quiet`).
-- **`--install-skills` / `--update-skills` / `--remove-skills` / `--list-skills`:** Manage the seven NDU skills on `main` (`866b595`). Add `--skill-harness <NAME>` (`agents`, `codex`, `claude`, `opencode`, `agy`). See [Agent Skills](Agent-Skills).
+- **`--install-skills` / `--update-skills` / `--remove-skills` / `--list-skills`:** Manage the seven NDU skills on `main`. Add `--skill-harness <NAME>` (`agents`, `codex`, `claude`, `opencode`, `agy`). See [Agent Skills](Agent-Skills).
 
 > [!NOTE]
 > Never pipe tokens into `curl` or store GitHub tokens in repository files.

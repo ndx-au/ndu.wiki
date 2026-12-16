@@ -16,15 +16,18 @@ Each tool still runs alone without NDU or `meshd`.
 
 ## Released Version and Tested Platforms
 
-The latest published prerelease is **`v0.1.0-alpha.4`** (published `2026-12-16`).
-Workspace `main` (`39a9678`) consolidates all four products into one Cargo workspace.
+Install the public alpha from any directory. See [Installation](Installation) for upgrades and service options.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ndx-au/ndu/main/install.sh | sh
+```
 
 - **Linux (`x86_64` and `aarch64`, glibc):** Alpha prerelease. Native Rust installer, native Sleepi, and `meshd` run here.
 - **WSL 2 (`x86_64` and `aarch64`, Linux):** Alpha prerelease. Uses Linux binaries and user systemd units. Qualification stays open.
-- **macOS 15 (`x86_64` and `aarch64`, `darwin`):** Alpha prerelease. Unnotarized. LaunchAgents work. Live fleet trials stay open.
+- **macOS 15 (`x86_64` and `aarch64`, `darwin`):** Alpha prerelease. Unnotarized. LaunchAgent support awaits live qualification. Live fleet trials stay open.
 
 > [!NOTE]
-> `v0.1.0-alpha.4` ships the native Rust installer, native Rust Sleepi, `ndu build`, and opt-in `meshd`.
+> `v0.1.0-alpha.5` ships the native Rust installer, native Rust Sleepi, `ndu build`, and opt-in `meshd`.
 > Live fleet trials (`#50`–`#52`, `#67`–`#69`) and public beta (`#60`–`#63`) remain open.
 > See [Roadmap and Proposals](Roadmap-and-Proposals) for details.
 
@@ -39,9 +42,9 @@ Workspace `main` (`39a9678`) consolidates all four products into one Cargo works
 
 ## Manual Contents
 
-- **[Installation](Installation):** Native Rust installer (`v0.1.0-alpha.4`), `--rollback`, `--no-services`, `-rm`, and workspace build.
+- **[Installation](Installation):** Native Rust installer (`v0.1.0-alpha.5`), `--rollback`, `--no-services`, `-rm`, and workspace build.
 - **[Quick Start](Quick-Start):** First commands across `ndx-dev-utils`, `meshd`, `rcop`, `sleepi`, `ops-man`, and `ops-mon`.
 - **[Troubleshooting](Troubleshooting):** Auth, checksums, `--rollback`, `-rm`, service errors, and open `ndx-au/ndu` issues.
 - **[Agent Skills](Agent-Skills):** Fleet observation, specialist workflows, and installer skill management.
 - **[Agent Guide](Agent-Guide):** Noninteractive flags (`--replace`, `--quiet`, `--plain`, `--no-services`) and JSON contracts.
-- **[Roadmap and Proposals](Roadmap-and-Proposals):** Workspace `main` (`39a9678`) compared with `v0.1.0-alpha.4`, beta gates, and `map:<product>`.
+- **[Roadmap and Proposals](Roadmap-and-Proposals):** Qualification and release history, beta gates, and `map:<product>`.

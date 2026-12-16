@@ -1,91 +1,110 @@
 <!-- ndx-ste-mode: description -->
-# Installation
+# NDU installation and recovery
 
-`ndx-dev-utils` installs matching NDU executables for Linux, WSL 2, and macOS.
-In `v0.1.0-alpha.4`, both `ndx-dev-utils` and `sleepi` are native Rust executables.
-No Sleepi Python wheel, virtual environment, or `pip` dependency is needed.
+## Install the public alpha
 
-## Prerequisites
-
-- An ordinary user account (no `root` needed).
-- GitHub CLI (`gh`) signed in with active `ndx-au` membership (`read:org`).
-- Linux (`x86_64` or `aarch64`), WSL 2, or macOS 15 (`x86_64` or `aarch64`).
-
-> [!WARNING]
-> Review `~/.sleepi/config.json` before you run the installer without `--no-services`.
-> Starting Sleepi applies boot policies and can start or stop configured services.
-
-<!-- ndx-ste-mode: procedure -->
-## Install `v0.1.0-alpha.4` from GitHub
-
-1. Sign in to GitHub CLI and make sure `read:org` scope is active.
+Run from any directory as your normal user on Linux, WSL 2 or macOS (x86-64 or ARM64). You need curl, a POSIX shell and a SHA-256 utility. No GitHub login, Python, compiler or root access is required.
 
 ```sh
-gh auth login --hostname github.com
-gh auth refresh -h github.com -s read:org
+curl -fsSL https://raw.githubusercontent.com/ndx-au/ndu/main/install.sh | sh
 ```
 
-2. Run `install.sh` from `ndx-au/ndu`.
+The bootstrap verifies the native installer. The installer checks the signed release manifest and executable hashes before activation. To inspect the script first, read [install.sh](https://github.com/ndx-au/ndu/blob/main/install.sh). For binaries only, replace `| sh` with `| sh -s -- --binaries-only`. Add `$HOME/.local/bin` to PATH if necessary.
+
+## First run and maintenance
 
 ```sh
-gh api --hostname github.com -H 'Accept: application/vnd.github.raw+json' \
-  'repos/ndx-au/ndu/contents/install.sh?ref=main' | sh
+export PATH="$HOME/.local/bin:$PATH"
+ndu doctor
+ndu status
+ops-man tui
+ops-mon
+ndu check
+ndu update --quiet
 ```
 
-3. For binaries only without service setup, pass `--no-services`.
+Use `ndu rollback` to restore the previous installation offline or `ndu uninstall` to remove the suite with confirmation. If you have an older private alpha, run the public bootstrap once to migrate. Keep your Sleepi configuration. Use `sleepi init` only when setting up a new configuration and review it before enabling services.
+
+## Monitor several hosts
+
+Save a profile as `~/.config/ndu/hosts.json` (or under `$XDG_CONFIG_HOME/ndu`). Replace the example alias with an existing trusted SSH target.
+
+```json
+{"version":1,"hosts":[{"id":"local","local":true},{"id":"worker","ssh":"worker"}]}
+```
+
+Run `ops-mon --sample-all` to collect one report. Local collection works without a profile. SSH targets need noninteractive authentication. Mesh stays off unless explicitly enabled.
+
+## Ask your agent
+
+Run `ndu skills install` and reload your harness. Ask `$ndu why is my machine slow?` for a report based on available measurements. An illustrative result might read:
+
+> Two hosts responded. The workstation reported sustained I/O pressure and deferred a build. The worker reported no pressure. Check recent incidents with `rcop incidents --history --last 10 --json` before starting another local build.
+
+See [installation and service setup](https://github.com/ndx-au/ndu/blob/main/docs/ndx-dev-utils.md) and the [operator wiki](https://github.com/ndx-au/ndu/wiki). This is alpha software. Back up configuration before changing service settings. Live macOS and WSL qualification is ongoing.
+
+## Release selection and recovery
+
+The default channel is alpha. Only published channels can be selected. Use `ndu update --channel alpha` or `ndu install --version v0.1.0-alpha.5`. Repository access and credentials are unnecessary. A missing channel, bad signature or incomplete release should be investigated before retrying. Never bypass verification.
+
+Existing unmanaged commands require confirmation. The noninteractive replacement option is `sh -s -- --replace` after the pipe. Keep the printed backup location. The historical `ndx-dev-utils` command and its flags remain available. For optional unattended checks schedule `ndu update --quiet` under your own account.
+
+## Services
+
+After activation the installer sets up user systemd units on Linux and WSL 2 or LaunchAgents in a macOS GUI login. No root access is required. Resource Cop runs with `--disable-governor`. Sleepi requires a valid, nonempty [configuration](https://github.com/ndx-au/ndu/blob/main/sleepi/docs/configuration.md). If absent, create it and rerun the installer when ready. No demo service is started. Dashboards, UI and tray run on demand.
+
+The Linux units are `ndx-resource-copd.service` and `ndx-sleepi.service`. On macOS look for `au.ndx.dev-utils.resource-copd` and `au.ndx.dev-utils.sleepi`. The installer skips existing unmanaged definitions and checks for running daemons. Run from a logged-in user session. Without a user manager, start `resource-copd --disable-governor` and configured `sleepi` manually. Service setup errors leave the installed binaries in place. Correct the reported problem and rerun.
+
+## Refresh and remove
 
 ```sh
-gh api --hostname github.com -H 'Accept: application/vnd.github.raw+json' \
-  'repos/ndx-au/ndu/contents/install.sh?ref=main' | sh -s -- --no-services
+ndx-dev-utils           # report actions and service setup
+ndx-dev-utils --quiet   # silent on success, errors on stderr
+ndx-dev-utils --force   # reinstall the current build
+ndx-dev-utils -rm       # prompt before uninstalling, even with --quiet
 ```
 
-<!-- ndx-ste-mode: description -->
-The optional Python fallback (`NDU_INSTALLER_MODE=python`) needs Python 3.11+ and installs the same Rust Sleepi executable.
-Historical `v0.1.0-alpha.3` remains available at `https://ndx.au/ndx-dev-utils`.
+Refresh includes the installer itself. A version change or forced reinstall can restart managed daemons. Avoid refreshing during uninterrupted observation trials. No background updater is scheduled. Removal works offline, stops managed services, restores saved commands where possible and keeps app configuration and history. Review any locally edited service definitions before removal.
 
-## Installed Paths, Backups, and Services
+## Alpha coverage
 
-The installer tests each SHA-256 digest and activates binaries under `~/.local/share/ndx-dev-utils/current`.
-It links commands into `~/.local/bin` (`export PATH="$HOME/.local/bin:$PATH"`).
-For unmanaged files in `~/.local/bin`, answer `y` to back them up, or pass `--replace` noninteractively.
+Native builds target x86_64 and Arm64. The alpha.5 binaries require glibc 2.39 or later on both Linux architectures. The bootstrap compares the installed glibc version with the requirements derived from the release binaries, including on WSL 2.  Desktop tools need a graphical session. The macOS builds use macOS 15 runners and have no Apple notarization. Ops Man controls require Linux. Ops Mon omits local network and PSI metrics on macOS and collects remote telemetry from Linux. Live macOS service operation, WSL 2 and production readiness remain to be qualified.
 
-Without `--no-services`, the installer enables `ndx-resource-copd.service` (`--disable-governor`) and `ndx-sleepi.service` on Linux/WSL 2.
-On macOS GUI logins, it loads `au.ndx.dev-utils.resource-copd` and `au.ndx.dev-utils.sleepi`.
-If `~/.sleepi/config.json` is absent, Sleepi setup is deferred until you create it and rerun `ndx-dev-utils`.
+## Optional agent skills
 
-## Environment Variables and Precedence
-
-`ndx-dev-utils` has no configuration file of its own.
-Precedence order from highest to lowest is: CLI flags, environment variables, built-in defaults.
-
-- **`NDU_CHANNEL`** (default `dev`): Release channel (`dev` or `release`). Overridden by `--channel`.
-- **`NDU_REPO_VISIBILITY`** (default `private`): Repository access mode (`private` or `public`). Overridden by `--visibility`.
-- **`NDU_RELEASE_TAG`** (default latest matching): Pin a specific release tag.
-- **`NDU_INSTALLER_MODE`** (default Rust binary): Set to `python` in `install.sh` for Python fallback.
-- **`NDU_INSTALLER_SHA256`** (optional): Trusted lowercase SHA-256 digest for pinned Rust bootstrap.
-- **`NO_COLOR`** (optional): Selects ASCII artwork (`--plain` omits artwork).
-
-<!-- ndx-ste-mode: procedure -->
-## Refresh, Rollback, and Removal
+The native installer ships seven skills covering the suite installer,
+Resource Cop, Sleepi, Ops Man, Ops Mon and the remote build worker. Skill
+installation runs independently of binary and daemon setup and needs no
+Python or network connection.
 
 ```sh
-ndx-dev-utils --quiet     # Silent on success; errors on stderr
-ndx-dev-utils --force     # Reinstall current build
-ndx-dev-utils --rollback  # Restore previous installed suite files
-ndx-dev-utils -rm         # Prompt to confirm, then remove offline
+ndx-dev-utils --list-skills
+ndx-dev-utils --install-skills
+ndx-dev-utils --install-skills --skill-harness codex --skill-harness claude
+ndx-dev-utils --update-skills
+ndx-dev-utils --remove-skills
 ```
 
-<!-- ndx-ste-mode: description -->
-`--rollback` restores the previous binary hashes and links while keeping Sleepi configuration and state.
-Removal (`-rm`) works offline, stops managed services, restores backed-up commands, and retains your configuration and history.
+Without a selector, installation detects local harness configuration
+directories. To limit changes to particular harnesses, repeat
+`--skill-harness NAME`. Supported destinations are:
 
-<!-- ndx-ste-mode: procedure -->
-## Build the Workspace from Source
+| Name | Home-relative skills directory |
+| --- | --- |
+| `agents` | `.agents/skills` |
+| `codex` | `.codex/skills` |
+| `claude` | `.claude/skills` |
+| `opencode` | `.config/opencode/skills` |
+| `agy` | `.gemini/antigravity-cli/skills` |
 
-1. Install the Rust toolchain pinned in `rust-toolchain.toml` (`1.97.1`).
-2. Run the full locked workspace test suite or test one crate.
+When two destinations resolve to the same recognized directory, the
+installer operates on that directory once. Skills remain in the user's
+default harness scope. Project directories, custom roots and profiles
+require a manual copy from `skills/`.
 
-```sh
-cargo test --workspace --locked
-cargo test --locked -p ops-mon
-```
+Installation opts those destinations into skill refresh on subsequent
+suite updates. The installer records the files it wrote and updates or
+removes a managed skill only while its files match the recorded hashes.
+Directories containing edits, added files or unmanaged content remain
+untouched. Check `--list-skills` for the status. Removing skills ends the
+opt-in. Binary rollback and uninstall handle binary state separately.

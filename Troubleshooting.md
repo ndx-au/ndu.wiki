@@ -3,9 +3,8 @@
 
 ## Installer and Authentication
 
-- **`Sign in with gh auth login`:** Run `gh auth login --hostname github.com`.
-- **`Cannot verify ndx-au membership`:** Run `gh auth refresh -h github.com -s read:org`.
-- **Checksum mismatch:** Stop and do not run the binary. Download again from `ndx-au/ndu` release `v0.1.0-alpha.4`.
+- **GitHub login prompt** — Re-run the [public bootstrap](Installation) to migrate an older installer. No login is needed.
+- **Checksum mismatch:** Stop and do not run the binary. Download again from `ndx-au/ndu` release `v0.1.0-alpha.5`.
 - **Conflicting files in `~/.local/bin`:** Pass `--replace` to back up unmanaged files into a hidden directory under `~/.local/bin`.
 
 ## Per-Tool Diagnostics

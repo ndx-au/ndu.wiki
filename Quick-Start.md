@@ -1,7 +1,7 @@
 <!-- ndx-ste-mode: procedure -->
 # Quick Start
 
-Run these commands after installation to test each `v0.1.0-alpha.4` tool safely.
+Run these commands after installation to test each `v0.1.0-alpha.5` tool safely.
 
 1. Inspect `ndx-dev-utils` and `ndu build` help.
 

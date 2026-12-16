@@ -1,15 +1,11 @@
 <!-- ndx-ste-mode: description -->
 # Agent Skills
 
-NDU includes seven agent skills on `main` (`866b595`).
+NDU includes seven agent skills on `main`.
 Use `$ndu` for a fleet health report, targeted diagnosis, or timed monitoring.
 Use a specialist skill for a task that concerns one tool.
 
-> [!NOTE]
-> These skills live in the `ndx-au/ndu` repository checkout at `main` (`866b595`).
-> The skill manager flags and `ops-mon --sample-all` need a build from `main`.
-> No new release has been published since `v0.1.0-alpha.4`.
-> Live macOS, WSL, and constrained-network qualification remain open under `#138`.
+Run `ndu skills install` to opt in and reload your harness. Use `ndu skills list` to inspect ownership. Fleet qualification continues in issue #138.
 
 ## Seven NDU Skills
 
@@ -77,7 +73,7 @@ Host telemetry alone cannot measure fan speed or hardware temperature.
 
 ## Verification Status
 
-On `main` (`866b595`), all nine GitHub CI workflows passed.
+See the [current CI results](https://github.com/ndx-au/ndu/actions).
 
 - **Ops Mon suite:** `67` Ops Mon tests passed.
 - **Installer suite:** `29` installer tests passed.
